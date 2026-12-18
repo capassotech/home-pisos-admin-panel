@@ -77,7 +77,7 @@ const Dashboard = () => {
         description="Bienvenido a tu panel de administración."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
         {cards.map((card, index) => (
           <Link
             to={card.link}
@@ -98,14 +98,14 @@ const Dashboard = () => {
                   </span>
                 ) : null}
                 <div className={`${card.color} h-2`} />
-                <CardHeader className="pb-2">
-                  <CardTitle className="flex items-center">
-                    <card.icon className="mr-2 h-5 w-5" />
+                <CardHeader className="p-4 pb-4 md:p-6 md:pb-2">
+                  <CardTitle className="flex flex-col items-start gap-2 text-base leading-tight md:flex-row md:items-center md:gap-0 md:text-2xl">
+                    <card.icon className="h-6 w-6 md:mr-2 md:h-5 md:w-5" />
                     {card.title}
                   </CardTitle>
-                  <CardDescription>{card.description}</CardDescription>
+                  <CardDescription className="hidden md:block">{card.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="hidden md:block">
                   <div className="text-sm text-muted-foreground">
                     Toque para acceder
                   </div>

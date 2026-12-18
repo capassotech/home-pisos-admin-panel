@@ -96,7 +96,7 @@ const CategoryForm = ({
       transition={{ duration: 0.2 }}
       className="bg-card rounded-lg border overflow-hidden shadow-sm"
     >
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <h3 className="text-lg font-medium mb-4">{heading}</h3>
 
         {showHierarchy && hierarchyRelations ? (
@@ -192,20 +192,20 @@ const CategoryForm = ({
           <div className="flex items-center space-x-2">
             <Label
               htmlFor="category-IsFeatured"
-              className="flex items-center space-x-2 cursor-pointer font-normal"
+              className="flex min-h-11 items-center space-x-3 cursor-pointer font-normal"
             >
               <input
                 id="category-IsFeatured"
                 name="IsFeatured"
                 type="checkbox"
-                className="rounded border-gray-300 text-primary"
+                className="h-6 w-6 sm:h-4 sm:w-4 rounded border-gray-300 text-primary"
                 checked={formData.IsFeatured}
                 onChange={handleCheckboxChange}
               />
               <span>Categoría destacada</span>
             </Label>
           </div>
-          <div className="flex justify-end gap-2 pt-4">
+          <div className="flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end [&>button]:h-12 sm:[&>button]:h-10">
             <Button type="button" variant="outline" onClick={onCancel}>
               Cancelar
             </Button>

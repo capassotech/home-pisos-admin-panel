@@ -280,7 +280,7 @@ const ProductCard = ({ product, categories, onToggleFeatured, onDelete, onEdit }
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
-      className="flex items-center gap-3 px-3 py-2.5 bg-card hover:bg-muted/40 transition-colors cursor-pointer"
+      className="flex items-center gap-3 px-3 py-3 sm:py-2.5 bg-card hover:bg-muted/40 active:bg-muted/60 transition-colors cursor-pointer"
       onClick={() => onEdit(product)}
       role="button"
       tabIndex={0}
@@ -292,7 +292,7 @@ const ProductCard = ({ product, categories, onToggleFeatured, onDelete, onEdit }
       }}
     >
       {/* Imagen */}
-      <div className="w-12 h-12 shrink-0 rounded-md overflow-hidden bg-muted border">
+      <div className="w-14 h-14 sm:w-12 sm:h-12 shrink-0 rounded-md overflow-hidden bg-muted border">
         {product.ImageUrls && product.ImageUrls.length > 0 ? (
           <img src={product.ImageUrls[0]} alt={product.Name} className="w-full h-full object-cover" />
         ) : (
@@ -305,7 +305,7 @@ const ProductCard = ({ product, categories, onToggleFeatured, onDelete, onEdit }
       {/* Info principal */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
-          <p className="text-sm font-medium truncate">{product.Name}</p>
+          <p className="text-sm font-medium line-clamp-2 sm:truncate">{product.Name}</p>
           {product.IsFeatured && (
             <Badge className="bg-amber-500 text-white text-[10px] px-1.5 py-0 shrink-0">Destacado</Badge>
           )}
@@ -319,6 +319,13 @@ const ProductCard = ({ product, categories, onToggleFeatured, onDelete, onEdit }
             </>
           )}
         </div>
+        {/* Precio visible también en el celular */}
+        <p className="mt-1 text-sm font-semibold sm:hidden">
+          {priceFormatted}
+          {product.PriceType && (
+            <span className="ml-1 text-xs font-normal text-muted-foreground">{product.PriceType}</span>
+          )}
+        </p>
       </div>
 
       {/* Precio */}
@@ -334,7 +341,7 @@ const ProductCard = ({ product, categories, onToggleFeatured, onDelete, onEdit }
         <Button
           size="sm"
           variant="outline"
-          className="h-8 px-3 text-xs"
+          className="hidden h-8 px-3 text-xs sm:inline-flex"
           onClick={(e) => {
             e.stopPropagation();
             onEdit(product);
@@ -345,26 +352,26 @@ const ProductCard = ({ product, categories, onToggleFeatured, onDelete, onEdit }
         <Button
           size="icon"
           variant="ghost"
-          className={`h-8 w-8 ${product.IsFeatured ? "text-amber-500" : "text-muted-foreground"}`}
+          className={`h-10 w-10 sm:h-8 sm:w-8 ${product.IsFeatured ? "text-amber-500" : "text-muted-foreground"}`}
           onClick={(e) => {
             e.stopPropagation();
             onToggleFeatured(product);
           }}
           title={product.IsFeatured ? "Quitar destacado" : "Destacar"}
         >
-          <Star size={14} className={product.IsFeatured ? "fill-amber-500" : ""} />
+          <Star size={18} className={product.IsFeatured ? "fill-amber-500" : ""} />
         </Button>
         <Button
           size="icon"
           variant="ghost"
-          className="h-8 w-8 text-destructive hover:text-destructive"
+          className="h-10 w-10 sm:h-8 sm:w-8 text-destructive hover:text-destructive"
           onClick={(e) => {
             e.stopPropagation();
             onDelete(product);
           }}
           title="Eliminar"
         >
-          <Trash2 size={14} />
+          <Trash2 size={18} />
         </Button>
       </div>
     </motion.div>

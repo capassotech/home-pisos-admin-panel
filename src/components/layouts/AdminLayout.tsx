@@ -44,6 +44,14 @@ const navGroups = [
   },
 ];
 
+// Barra inferior en el celular: lo que más se usa, a un toque
+const mobileTabs = [
+  { name: "Inicio", path: "/dashboard", icon: Home },
+  { name: "Productos", path: "/productos", icon: Package },
+  { name: "Pedidos", path: "/pedidos", icon: ShoppingCart },
+  { name: "Precios", path: "/precios", icon: DollarSign },
+];
+
 const isLocalBackend = /localhost|127\.0\.0\.1/.test(import.meta.env.VITE_API_URL || "");
 const backendLabel = isLocalBackend ? "Local" : "QA";
 const dbProjectId = import.meta.env.VITE_FIREBASE_PROJECT_ID || "desconocida";
@@ -123,7 +131,7 @@ const AdminLayout = ({ onLogout }: AdminLayoutProps) => {
                   key={item.name}
                   to={item.path}
                   className={({ isActive }) => cn(
-                    "flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 group",
+                    "flex items-center px-3 py-3 md:py-2 rounded-md text-base md:text-sm font-medium transition-all duration-150 group",
                     isActive
                       ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
@@ -191,7 +199,7 @@ const AdminLayout = ({ onLogout }: AdminLayoutProps) => {
             animate="open"
             exit="closed"
             variants={mobileSidebarVariants}
-            className="fixed top-0 left-0 z-50 h-full w-64 bg-card shadow-lg border-r md:hidden"
+            className="fixed top-0 left-0 z-50 h-full w-72 max-w-[85vw] bg-card shadow-lg border-r md:hidden"
             aria-label="Sidebar móvil"
           >
             <SidebarInner />
@@ -201,9 +209,9 @@ const AdminLayout = ({ onLogout }: AdminLayoutProps) => {
 
       {/* Contenido */}
       <main className="flex min-h-screen flex-col">
-        <header className="sticky top-0 z-30 h-16 bg-card/80 backdrop-blur-md border-b">
-          <div className="flex items-center justify-between gap-2 px-4 h-full sm:px-6">
-            <div className="flex items-center gap-1">
+        <header className="sticky top-0 z-30 h-14 md:h-16 bg-card/80 backdrop-blur-md border-b">
+          <div className="flex items-center justify-between gap-2 px-2 h-full sm:px-6">
+            <div className="flex min-w-0 items-center gap-1">
               {/* Hamburguesa solo en mobile */}
               <Button
                 variant="ghost"
@@ -225,6 +233,7 @@ const AdminLayout = ({ onLogout }: AdminLayoutProps) => {
               >
                 {isSidebarOpen ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}
               </Button>
+              <span className="truncate text-sm font-semibold md:hidden">Home Pisos · Admin</span>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
@@ -264,11 +273,49 @@ const AdminLayout = ({ onLogout }: AdminLayoutProps) => {
           initial="initial"
           animate="animate"
           variants={pageTransition}
-          className="flex-1 p-4 md:p-6 overflow-auto"
+          className="flex-1 min-w-0 px-3 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-4 md:p-6 overflow-x-hidden"
         >
           <Outlet />
         </motion.div>
       </main>
+
+      {/* Barra inferior MOBILE */}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        aria-label="Navegación principal"
+      >
+        {mobileTabs.map((tab) => (
+          <NavLink
+            key={tab.path}
+            to={tab.path}
+            className={({ isActive }) =>
+              cn(
+                "relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium",
+                isActive ? "text-primary" : "text-muted-foreground"
+              )
+            }
+          >
+            <tab.icon size={22} />
+            <span>{tab.name}</span>
+            {tab.path === "/pedidos" && newOrdersCount > 0 ? (
+              <span className="absolute left-1/2 top-2 ml-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold leading-none text-destructive-foreground">
+                {newOrdersCount > 99 ? "99+" : newOrdersCount}
+              </span>
+            ) : null}
+          </NavLink>
+        ))}
+        <button
+          type="button"
+          onClick={toggleSidebar}
+          className={cn(
+            "flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium",
+            isSidebarOpen ? "text-primary" : "text-muted-foreground"
+          )}
+        >
+          <Menu size={22} />
+          <span>Más</span>
+        </button>
+      </nav>
     </div>
   );
 };

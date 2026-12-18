@@ -56,9 +56,9 @@ const SocialCard = ({ social, onEdit, onDelete }) => {
             <div className="p-2 bg-primary/10 rounded-full">
               <Icon size={18} className="text-primary" />
             </div>
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <CardTitle className="text-base">{social.Name}</CardTitle>
-              <CardDescription className="text-xs">{social.Url}</CardDescription>
+              <CardDescription className="break-all text-xs">{social.Url}</CardDescription>
             </div>
           </div>
         </CardHeader>
@@ -66,7 +66,7 @@ const SocialCard = ({ social, onEdit, onDelete }) => {
           <Button
             size="sm"
             variant="outline"
-            className="flex-1"
+            className="h-10 flex-1 sm:h-9"
             onClick={() => onEdit(social)}
           >
             <Edit size={14} className="mr-1" /> Editar
@@ -74,7 +74,8 @@ const SocialCard = ({ social, onEdit, onDelete }) => {
           <Button
             size="sm"
             variant="outline"
-            className="flex-none text-destructive"
+            className="h-10 w-10 flex-none p-0 text-destructive sm:h-9 sm:w-auto sm:px-3"
+            aria-label="Eliminar"
             onClick={() => onDelete(social)}
           >
             <Trash2 size={14} />
@@ -112,7 +113,7 @@ const SocialForm = ({ social, onSave, onCancel }) => {
       transition={{ duration: 0.2 }}
       className="bg-card rounded-lg shadow-lg border overflow-hidden"
     >
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <h3 className="text-lg font-medium mb-4">
           {social ? "Editar red social" : "Agregar nueva red social"}
         </h3>
@@ -136,7 +137,7 @@ const SocialForm = ({ social, onSave, onCancel }) => {
                 name="Type"
                 value={formData.Type}
                 onChange={handleChange}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-11 md:h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="facebook">Facebook</option>
                 <option value="instagram">Instagram</option>
@@ -154,6 +155,8 @@ const SocialForm = ({ social, onSave, onCancel }) => {
             <Input
               id="Url"
               name="Url"
+              inputMode="url"
+              autoCapitalize="none"
               placeholder="https://..."
               value={formData.Url}
               onChange={handleChange}
@@ -161,7 +164,7 @@ const SocialForm = ({ social, onSave, onCancel }) => {
             />
           </div>
 
-          <div className="flex justify-end space-x-2 pt-4">
+          <div className="flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end [&>button]:h-12 sm:[&>button]:h-10">
             <Button type="button" variant="outline" onClick={onCancel}>
               Cancelar
             </Button>

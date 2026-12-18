@@ -225,6 +225,7 @@ const OrderActions: React.FC<OrderActionsProps> = ({
       {meta.next ? (
         <Button
           size="sm"
+          className="h-11 flex-1 md:h-9 md:flex-none"
           disabled={isUpdating}
           onClick={() => onAdvance(order, meta.next!.status)}
         >
@@ -236,6 +237,7 @@ const OrderActions: React.FC<OrderActionsProps> = ({
         <Button
           size="sm"
           variant="outline"
+          className="h-11 md:h-9"
           disabled={isUpdating}
           onClick={() => onCancel(order)}
         >
@@ -266,14 +268,14 @@ const OrderDetail: React.FC<{ order: Order; actions?: React.ReactNode }> = ({
 }) => {
   const history = getHistory(order);
   return (
-    <div className="space-y-4 p-4 md:p-6">
+    <div className="space-y-4 p-3 sm:p-4 md:p-6">
       {/* ID de pedido */}
       <div className="flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
             ID de pedido
           </p>
-          <p className="font-mono text-sm font-semibold text-foreground">{order.id}</p>
+          <p className="break-all font-mono text-sm font-semibold text-foreground">{order.id}</p>
         </div>
       </div>
 
@@ -290,7 +292,52 @@ const OrderDetail: React.FC<{ order: Order; actions?: React.ReactNode }> = ({
       <div className="grid gap-4 md:grid-cols-2">
         {/* Productos */}
         <DetailSection icon={Package} title="Productos" className="md:col-span-2">
-          <div className="overflow-hidden rounded-md border">
+          {/* Celular: lista apilada */}
+          <ul className="divide-y rounded-md border sm:hidden">
+            {(order.items ?? []).map((item, i) => {
+              const productUrl = item.productId
+                ? `${STORE_URL}/producto/${item.productId}`
+                : null;
+              return (
+                <li key={`${item.productId}-${i}`} className="flex gap-3 p-3">
+                  {item.imageUrl ? (
+                    <img
+                      src={item.imageUrl}
+                      alt={item.productName}
+                      className="h-12 w-12 shrink-0 rounded object-cover"
+                    />
+                  ) : null}
+                  <div className="min-w-0 flex-1 text-sm">
+                    {productUrl ? (
+                      <a
+                        href={productUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-start gap-1 font-medium"
+                      >
+                        <span className="break-words">{item.productName}</span>
+                        <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                      </a>
+                    ) : (
+                      <p className="break-words font-medium">{item.productName}</p>
+                    )}
+                    {item.purchaseUnit ? (
+                      <p className="text-xs text-muted-foreground">{item.purchaseUnit}</p>
+                    ) : null}
+                    <div className="mt-1 flex items-center justify-between gap-2 text-muted-foreground">
+                      <span>
+                        {item.quantity} × {formatMoney(item.price)}
+                      </span>
+                      <span className="font-medium text-foreground">
+                        {formatMoney(item.price * item.quantity)}
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden overflow-hidden rounded-md border sm:block">
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-muted-foreground">
                 <tr>
@@ -391,7 +438,7 @@ const OrderDetail: React.FC<{ order: Order; actions?: React.ReactNode }> = ({
           <DetailSection icon={Mail} title="Contacto">
             <div className="space-y-1.5 text-sm text-muted-foreground">
               <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0" /> {order.customer?.email || "—"}
+                <Mail className="h-4 w-4 shrink-0" /> <span className="break-all">{order.customer?.email || "—"}</span>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0" /> {order.customer?.phone || "—"}
@@ -399,7 +446,7 @@ const OrderDetail: React.FC<{ order: Order; actions?: React.ReactNode }> = ({
             </div>
             {order.customer?.phone ? (
               <div className="mt-3 flex flex-wrap gap-2">
-                <Button asChild size="sm" variant="outline" className="gap-1.5">
+                <Button asChild size="sm" variant="outline" className="h-11 flex-1 gap-1.5 sm:h-9 sm:flex-none">
                   <a href={`tel:${order.customer.phone.replace(/[\s-]/g, "")}`}>
                     <PhoneCall className="h-3.5 w-3.5" /> Llamar
                   </a>
@@ -407,7 +454,7 @@ const OrderDetail: React.FC<{ order: Order; actions?: React.ReactNode }> = ({
                 <Button
                   asChild
                   size="sm"
-                  className="gap-1.5 bg-[#25D366] text-white hover:bg-[#1ebe57]"
+                  className="h-11 flex-1 gap-1.5 bg-[#25D366] text-white hover:bg-[#1ebe57] sm:h-9 sm:flex-none"
                 >
                   <a
                     href={`https://wa.me/${order.customer.phone.replace(/\D/g, "")}`}
@@ -588,7 +635,7 @@ const Orders: React.FC = () => {
       />
 
       {/* Filtros */}
-      <div className="grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-lg border bg-card p-3 sm:p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -601,7 +648,7 @@ const Orders: React.FC = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex h-11 md:h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           {STATUS_FILTER_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -610,7 +657,7 @@ const Orders: React.FC = () => {
           ))}
         </select>
         <div className="flex items-center gap-2">
-          <label className="whitespace-nowrap text-sm text-muted-foreground">Desde</label>
+          <label className="w-12 shrink-0 whitespace-nowrap text-sm text-muted-foreground sm:w-auto">Desde</label>
           <Input
             type="date"
             value={dateFrom}
@@ -618,7 +665,7 @@ const Orders: React.FC = () => {
           />
         </div>
         <div className="flex items-center gap-2">
-          <label className="whitespace-nowrap text-sm text-muted-foreground">Hasta</label>
+          <label className="w-12 shrink-0 whitespace-nowrap text-sm text-muted-foreground sm:w-auto">Hasta</label>
           <Input
             type="date"
             value={dateTo}
@@ -647,7 +694,68 @@ const Orders: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
+        <>
+        {/* Celular: tarjetas */}
+        <div className="space-y-3 md:hidden">
+          {filteredOrders.map((order) => {
+            const isExpanded = expandedId === order.id;
+            const isUpdating = updatingId === order.id;
+            return (
+              <div key={order.id} className="overflow-hidden rounded-lg border bg-card">
+                <button
+                  type="button"
+                  className="flex w-full items-start gap-3 p-4 text-left active:bg-muted/50"
+                  onClick={() => setExpandedId(isExpanded ? null : order.id)}
+                  aria-expanded={isExpanded}
+                >
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <StatusBadge status={order.status} />
+                      <span className="text-xs text-muted-foreground">
+                        {formatDate(order.createdAt)}
+                      </span>
+                    </div>
+                    <p className="truncate font-medium">
+                      {order.customer?.firstName} {order.customer?.lastName}
+                    </p>
+                    <p className="text-lg font-semibold">{formatMoney(order.total)}</p>
+                  </div>
+                  {isExpanded ? (
+                    <ChevronUp className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />
+                  ) : (
+                    <ChevronRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />
+                  )}
+                </button>
+                {!isExpanded ? (
+                  <OrderActions
+                    order={order}
+                    isUpdating={isUpdating}
+                    onAdvance={(order, status) => setAdvanceTarget({ order, status })}
+                    onCancel={setCancelTarget}
+                    className="flex gap-2 border-t px-4 py-3"
+                  />
+                ) : (
+                  <div className="border-t bg-muted/30">
+                    <OrderDetail
+                      order={order}
+                      actions={
+                        <OrderActions
+                          order={order}
+                          isUpdating={isUpdating}
+                          onAdvance={(order, status) => setAdvanceTarget({ order, status })}
+                          onCancel={setCancelTarget}
+                          className="flex gap-2"
+                        />
+                      }
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="hidden overflow-x-auto rounded-lg border md:block">
           <Table>
             <TableHeader>
               <TableRow>
@@ -733,6 +841,7 @@ const Orders: React.FC = () => {
             </TableBody>
           </Table>
         </div>
+        </>
       )}
 
       <AlertDialog

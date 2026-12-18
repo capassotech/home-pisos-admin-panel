@@ -159,7 +159,7 @@ const CategoryListRow = ({ category, categories, onEdit, onDelete, onToggleFeatu
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
-      className="flex items-center gap-3 px-3 py-2.5 bg-card hover:bg-muted/40 transition-colors cursor-pointer"
+      className="flex items-center gap-3 px-3 py-3 sm:py-2.5 bg-card hover:bg-muted/40 active:bg-muted/60 transition-colors cursor-pointer"
       onClick={() => onEdit()}
       role="button"
       tabIndex={0}
@@ -170,12 +170,12 @@ const CategoryListRow = ({ category, categories, onEdit, onDelete, onToggleFeatu
         }
       }}
     >
-      <div className="w-12 h-12 shrink-0 rounded-md overflow-hidden bg-muted border flex items-center justify-center text-muted-foreground">
+      <div className="hidden w-12 h-12 shrink-0 rounded-md overflow-hidden bg-muted border sm:flex items-center justify-center text-muted-foreground">
         <Folder size={18} />
       </div>
 
       <div className="flex-1 min-w-0 overflow-hidden">
-        <p className="text-sm font-medium truncate">{category.Name}</p>
+        <p className="text-sm font-medium line-clamp-2 sm:truncate">{category.Name}</p>
         <div className="flex items-center gap-2 mt-0.5 flex-wrap">
           {parentName ? (
             <span className="text-xs text-muted-foreground truncate">Bajo: {parentName}</span>
@@ -212,7 +212,7 @@ const CategoryListRow = ({ category, categories, onEdit, onDelete, onToggleFeatu
         <Button
           size="sm"
           variant="outline"
-          className="h-8 px-3 text-xs"
+          className="hidden h-8 px-3 text-xs sm:inline-flex"
           onClick={(e) => {
             e.stopPropagation();
             onEdit();
@@ -223,26 +223,26 @@ const CategoryListRow = ({ category, categories, onEdit, onDelete, onToggleFeatu
         <Button
           size="icon"
           variant="ghost"
-          className={`h-8 w-8 ${category.IsFeatured ? "text-amber-500" : "text-muted-foreground"}`}
+          className={`h-10 w-10 sm:h-8 sm:w-8 ${category.IsFeatured ? "text-amber-500" : "text-muted-foreground"}`}
           onClick={(e) => {
             e.stopPropagation();
             onToggleFeatured(category);
           }}
           title={category.IsFeatured ? "Quitar destacado" : "Destacar"}
         >
-          <Star size={14} className={category.IsFeatured ? "fill-amber-500" : ""} />
+          <Star size={18} className={category.IsFeatured ? "fill-amber-500" : ""} />
         </Button>
         <Button
           size="icon"
           variant="ghost"
-          className="h-8 w-8 text-destructive hover:text-destructive"
+          className="h-10 w-10 sm:h-8 sm:w-8 text-destructive hover:text-destructive"
           onClick={(e) => {
             e.stopPropagation();
             onDelete(category);
           }}
           title="Eliminar"
         >
-          <Trash2 size={14} />
+          <Trash2 size={18} />
         </Button>
         </div>
       </div>

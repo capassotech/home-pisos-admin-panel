@@ -26,6 +26,8 @@ import { ref as dbRef, get, onValue, push, update } from "firebase/database";
 
 const BulkPriceUpdateForm = ({ onSubmit, onCancel, isSaving = false }) => {
   const [percentage, setPercentage] = useState("");
+  // En el teclado numérico del celular no hay signo menos: se elige subir o bajar
+  const [direction, setDirection] = useState<"up" | "down">("up");
   const [categories, setCategories] = useState([]);
   const [availableCategories, setAvailableCategories] = useState([]);
 
@@ -56,8 +58,13 @@ const BulkPriceUpdateForm = ({ onSubmit, onCancel, isSaving = false }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const value = Math.abs(parseFloat(String(percentage).replace(",", ".")));
+    if (!Number.isFinite(value) || value === 0) {
+      toast.error("Ingresá un porcentaje mayor a 0.");
+      return;
+    }
     onSubmit({
-      percentage: parseFloat(percentage),
+      percentage: direction === "down" ? -value : value,
       categories,
       date: new Date().toISOString(),
     });
@@ -71,38 +78,59 @@ const BulkPriceUpdateForm = ({ onSubmit, onCancel, isSaving = false }) => {
       transition={{ duration: 0.2 }}
       className="bg-card rounded-lg shadow-lg border overflow-hidden"
     >
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <h3 className="text-lg font-medium mb-4">Actualización de precios</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="percentage">Cambio porcentual (%)</Label>
+            <Label>Tipo de cambio</Label>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { value: "up", label: "Aumentar" },
+                { value: "down", label: "Bajar" },
+              ].map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setDirection(opt.value as "up" | "down")}
+                  className={`h-11 rounded-md border text-sm font-medium transition-colors ${
+                    direction === opt.value
+                      ? opt.value === "up"
+                        ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+                        : "border-red-500 bg-red-50 text-red-700"
+                      : "bg-background text-muted-foreground"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="percentage">Porcentaje</Label>
             <div className="flex">
               <Input
                 id="percentage"
-                type="number"
-                step="0.01"
+                type="text"
+                inputMode="decimal"
                 value={percentage}
-                onChange={(e) => setPercentage(e.target.value)}
-                className="flex-1"
-                placeholder="Ej. 5 para un aumento del 5%, -5 para una disminución del 5%"
+                onChange={(e) => setPercentage(e.target.value.replace(/[^0-9.,]/g, ""))}
+                className="flex-1 rounded-r-none"
+                placeholder="Ej. 5"
                 required
               />
               <span className="flex items-center justify-center px-4 border border-l-0 rounded-r-md bg-muted">
                 %
               </span>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Introduzca un valor positivo para aumentar los precios o negativo para disminuirlos.
-            </p>
           </div>
           <div className="space-y-2">
             <Label>Aplicar a categorías (opcional)</Label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 max-h-[50vh] overflow-y-auto sm:max-h-none">
               {availableCategories.map((category) => (
                 <div
                   key={category.id}
                   onClick={() => handleCategoryToggle(category.id)}
-                  className={`flex items-center p-3 border rounded-md cursor-pointer transition-colors ${categories.includes(category.id)
+                  className={`flex min-h-12 items-center p-3 border rounded-md cursor-pointer transition-colors ${categories.includes(category.id)
                     ? "border-primary bg-primary/5"
                     : "hover:border-muted-foreground/30"
                     }`}
@@ -135,7 +163,7 @@ const BulkPriceUpdateForm = ({ onSubmit, onCancel, isSaving = false }) => {
               Esto no se puede revertir automáticamente.
             </p>
           </div>
-          <div className="flex justify-end space-x-2 pt-4">
+          <div className="flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end [&>button]:h-12 sm:[&>button]:h-10">
             <Button type="button" variant="outline" onClick={onCancel} disabled={isSaving}>
               Cancelar
             </Button>
@@ -335,7 +363,7 @@ const PriceUpdates = () => {
         description="Actualice los precios de los productos de forma masiva."
       />
       <Tabs defaultValue="bulk" value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full max-w-md grid-cols-2">
+        <TabsList className="grid h-11 w-full max-w-md grid-cols-2 sm:h-10">
           <TabsTrigger value="bulk">Actualización masiva</TabsTrigger>
           <TabsTrigger value="history">Historial</TabsTrigger>
         </TabsList>
@@ -347,7 +375,7 @@ const PriceUpdates = () => {
               isSaving={isSaving}
             />
           ) : (
-            <div className="text-center py-12 bg-card border rounded-lg">
+            <div className="text-center px-4 py-10 sm:py-12 bg-card border rounded-lg">
               <DollarSign className="mx-auto h-12 w-12 text-muted-foreground" />
               <h3 className="mt-2 text-lg font-medium">
                 Actualizaciones de precios
@@ -357,7 +385,7 @@ const PriceUpdates = () => {
                 cambio porcentual.
               </p>
               <Button
-                className="mt-4"
+                className="mt-4 h-12 sm:h-10"
                 onClick={() => setIsUpdatingPrices(true)}
               >
                 <Plus size={16} className="mr-2" /> Iniciar actualización masiva

@@ -216,7 +216,7 @@ const ProductForm = ({
       transition={{ duration: 0.2 }}
       className="bg-card rounded-lg shadow-lg border overflow-hidden"
     >
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <h3 className="text-lg font-medium mb-4">
           {title || (product ? "Editar producto" : "Agregar nuevo producto")}
         </h3>
@@ -229,7 +229,7 @@ const ProductForm = ({
                 name="IdCategory"
                 value={formData.IdCategory}
                 onChange={handleChange}
-                className="w-full border rounded-md px-3 py-2"
+                className="flex h-11 md:h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 required
               >
                 <option value="">Selecciona una categoría</option>
@@ -297,7 +297,7 @@ const ProductForm = ({
               name="PriceType"
               value={formData.PriceType}
               onChange={handleChange}
-              className="w-full border rounded-md px-3 py-2"
+              className="flex h-11 md:h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               required
             >
               <option value="">Selecciona un tipo de precio</option>
@@ -312,6 +312,7 @@ const ProductForm = ({
                 id="M2PerBox"
                 name="M2PerBox"
                 type="number"
+                inputMode="decimal"
                 step="0.01"
                 min="0"
                 placeholder="Ej: 2.19"
@@ -336,6 +337,7 @@ const ProductForm = ({
                 id="UnitsPerBox"
                 name="UnitsPerBox"
                 type="number"
+                inputMode="numeric"
                 min="1"
                 step="1"
                 placeholder="Ej: 6"
@@ -356,9 +358,9 @@ const ProductForm = ({
             <Label htmlFor="images">Imágenes</Label>
             {/* Miniaturas de imágenes existentes */}
             {formData.ImageUrls && formData.ImageUrls.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-3">
+              <div className="grid grid-cols-3 gap-3 mb-3 sm:flex sm:flex-wrap">
                 {formData.ImageUrls.map((url: string, index: number) => (
-                  <div key={index} className="relative w-20 h-20">
+                  <div key={index} className="relative aspect-square w-full sm:h-20 sm:w-20">
                     <img
                       src={url}
                       alt={`Imagen ${index + 1}`}
@@ -372,7 +374,8 @@ const ProductForm = ({
                           ImageUrls: prev.ImageUrls.filter((_: string, i: number) => i !== index),
                         }))
                       }
-                      className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600"
+                      aria-label="Quitar imagen"
+                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-7 h-7 sm:w-5 sm:h-5 flex items-center justify-center text-xs shadow hover:bg-red-600"
                     >
                       ✕
                     </button>
@@ -394,24 +397,24 @@ const ProductForm = ({
             />
           </div>
           <div className="pt-4">
-            <div className="flex items-center justify-between p-4 rounded-lg border border-amber-200 bg-amber-50">
-              <div>
-                <p className="font-medium text-sm">Requiere consulta previa</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
+            <label className="flex cursor-pointer items-center justify-between gap-3 p-4 rounded-lg border border-amber-200 bg-amber-50">
+              <span className="block">
+                <span className="block font-medium text-sm">Requiere consulta previa</span>
+                <span className="block text-xs text-muted-foreground mt-0.5">
                   El cliente no podrá comprarlo por la tienda. Se mostrará un botón de WhatsApp para coordinar la entrega.
-                </p>
-              </div>
+                </span>
+              </span>
               <input
                 type="checkbox"
                 checked={formData.RequiresQuote || false}
                 onChange={(e) =>
                   setFormData((prev: any) => ({ ...prev, RequiresQuote: e.target.checked }))
                 }
-                className="w-5 h-5 cursor-pointer shrink-0"
+                className="w-6 h-6 sm:w-5 sm:h-5 cursor-pointer shrink-0"
               />
-            </div>
+            </label>
           </div>
-          <div className="flex justify-end space-x-2 pt-4">
+          <div className="flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end [&>button]:h-12 sm:[&>button]:h-10">
             <Button type="button" variant="outline" onClick={onCancel}>
               Cancelar
             </Button>

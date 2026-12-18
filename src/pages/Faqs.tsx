@@ -41,18 +41,18 @@ const FaqCard = ({ faq, index, onEdit, onDelete, onMove }) => {
               <HelpCircle size={18} className="text-primary" />
             </div>
             <div className="flex-1">
-              <CardTitle className="text-base">{faq.Question}</CardTitle>
+              <CardTitle className="text-base break-words">{faq.Question}</CardTitle>
             </div>
           </div>
         </CardHeader>
         <CardContent className="p-4 pt-0">
-          <div className="mt-2 text-sm text-muted-foreground">{faq.Answer}</div>
+          <div className="mt-2 whitespace-pre-line break-words text-sm text-muted-foreground">{faq.Answer}</div>
         </CardContent>
         <CardFooter className="p-4 pt-0 flex justify-between gap-2">
           <Button
             size="sm"
             variant="outline"
-            className="flex-1"
+            className="h-10 flex-1 sm:h-9"
             onClick={() => onEdit(faq)}
           >
             <Edit size={14} className="mr-1" /> Editar
@@ -61,7 +61,8 @@ const FaqCard = ({ faq, index, onEdit, onDelete, onMove }) => {
             <Button
               size="sm"
               variant="outline"
-              className="flex-none"
+              className="h-10 w-10 flex-none p-0 sm:h-9 sm:w-auto sm:px-3"
+              aria-label="Subir"
               onClick={() => onMove(index, "up")}
               disabled={index === 0}
             >
@@ -70,7 +71,8 @@ const FaqCard = ({ faq, index, onEdit, onDelete, onMove }) => {
             <Button
               size="sm"
               variant="outline"
-              className="flex-none"
+              className="h-10 w-10 flex-none p-0 sm:h-9 sm:w-auto sm:px-3"
+              aria-label="Bajar"
               onClick={() => onMove(index, "down")}
             >
               <ArrowDown size={14} />
@@ -78,7 +80,8 @@ const FaqCard = ({ faq, index, onEdit, onDelete, onMove }) => {
             <Button
               size="sm"
               variant="outline"
-              className="flex-none text-destructive"
+              className="h-10 w-10 flex-none p-0 text-destructive sm:h-9 sm:w-auto sm:px-3"
+              aria-label="Eliminar"
               onClick={() => onDelete(faq)}
             >
               <Trash2 size={14} />
@@ -115,7 +118,7 @@ const FaqForm = ({ faq, onSave, onCancel }) => {
       transition={{ duration: 0.2 }}
       className="bg-card rounded-lg shadow-lg border overflow-hidden"
     >
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <h3 className="text-lg font-medium mb-4">
           {faq ? "Editar FAQ" : "Agregar nueva FAQ"}
         </h3>
@@ -143,7 +146,7 @@ const FaqForm = ({ faq, onSave, onCancel }) => {
             />
           </div>
 
-          <div className="flex justify-end space-x-2 pt-4">
+          <div className="flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end [&>button]:h-12 sm:[&>button]:h-10">
             <Button type="button" variant="outline" onClick={onCancel}>
               Cancelar
             </Button>
@@ -246,7 +249,7 @@ const Faqs = () => {
       ) : (
         <div className="space-y-4">
           <div className="flex justify-between gap-4">
-            <div className="relative w-full max-w-md">
+            <div className="relative w-full sm:max-w-md">
               <Search
                 className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground"
                 size={16}

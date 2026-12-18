@@ -100,7 +100,7 @@ const NotificationSettings: React.FC = () => {
                   </p>
                 ) : null}
               </div>
-              <Button type="submit" disabled={saving}>
+              <Button type="submit" disabled={saving} className="h-12 w-full sm:h-10 sm:w-auto">
                 {saving ? "Guardando..." : "Guardar"}
               </Button>
             </form>
